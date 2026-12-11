@@ -1,0 +1,79 @@
+{
+	"abs": {
+		"scope": "go",
+		"prefix": "abs",
+		"description": "abs for int",
+		"body": [
+			"func abs(a int) int {",
+			"\tif a < 0 {",
+			"\t\treturn -a",
+			"\t}",
+			"\treturn a",
+			"}",
+			"$0"
+		]
+	},
+	"gcd": {
+		"scope": "go",
+		"prefix": "gcd",
+		"description": "greatest common divisor",
+		"body": [
+			"func gcd(a, b int) int {",
+			"\tfor b != 0 {",
+			"\t\ta, b = b, a%b",
+			"\t}",
+			"\treturn a",
+			"}",
+			"$0"
+		]
+	},
+	"lcm": {
+		"scope": "go",
+		"prefix": "lcm",
+		"description": "least common multiple, needs gcd",
+		"body": [
+			"func lcm(a, b int) int {",
+			"\treturn a / gcd(a, b) * b",
+			"}",
+			"$0"
+		]
+	},
+	"powmod": {
+		"scope": "go",
+		"prefix": "powmod",
+		"description": "b^e mod m by fast exponentiation",
+		"body": [
+			"func powmod(b, e, m int) int {",
+			"\tres := 1",
+			"\tb %= m",
+			"\tfor e > 0 {",
+			"\t\tif e&1 == 1 {",
+			"\t\t\tres = res * b % m",
+			"\t\t}",
+			"\t\tb = b * b % m",
+			"\t\te >>= 1",
+			"\t}",
+			"\treturn res",
+			"}",
+			"$0"
+		]
+	},
+	"MOD": {
+		"scope": "go",
+		"prefix": "MOD",
+		"description": "1e9+7 modulus",
+		"body": [
+			"const MOD = 1_000_000_007",
+			"$0"
+		]
+	},
+	"dirs": {
+		"scope": "go",
+		"prefix": "dirs",
+		"description": "4-direction grid moves",
+		"body": [
+			"var dirs = [][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}}",
+			"$0"
+		]
+	}
+}

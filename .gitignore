@@ -1,4 +1,30 @@
+# OS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/go.code-snippets
+.claude/settings.local.json
+
+# Go
+*.test
+*.out
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Scala (scala-cli, Metals, Bloop)
 *.class
+.bsp/
+.bloop/
+.metals/
+.scala-build/
+target/
+
 *.log
-.idea
-venv

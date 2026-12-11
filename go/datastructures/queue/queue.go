@@ -1,53 +1,53 @@
-/*
-fixed size queue based on slice
-*/
-
 package queue
 
-import "fmt"
-
-type Queue struct {
-	queue []any
+type Queue[T any] struct {
+	items []T
 	head  int
-	tail  int
-	maxN  int
 	size  int
 }
 
-func NewQueue(n int) *Queue {
-	return &Queue{
-		queue: make([]any, n),
-		head:  0,
-		tail:  0,
-		maxN:  n,
-		size:  0,
-	}
+func New[T any](capacity int) *Queue[T] {
+	return &Queue[T]{items: make([]T, capacity)}
 }
 
-func (q *Queue) IsEmpty() bool {
+func (q *Queue[T]) Len() int {
+	return q.size
+}
+
+func (q *Queue[T]) IsEmpty() bool {
 	return q.size == 0
 }
 
-func (q *Queue) Push(x any) error {
-
-	if q.size == q.maxN {
-		return fmt.Errorf("queue is out of capacity %v", q.maxN)
+func (q *Queue[T]) Push(x T) {
+	if q.size == len(q.items) {
+		q.grow()
 	}
-
-	q.queue[q.tail] = x
-	q.tail = (q.tail + 1) % q.maxN
-	q.size += 1
-	return nil
-
+	q.items[(q.head+q.size)%len(q.items)] = x
+	q.size++
 }
 
-func (q *Queue) Pop() any {
-	if q.IsEmpty() {
-		return nil
+func (q *Queue[T]) Pop() (T, bool) {
+	var zero T
+	if q.size == 0 {
+		return zero, false
 	}
-	x := q.queue[q.head]
-	q.queue[q.head] = nil
-	q.head = (q.head + 1) % q.maxN
-	q.size -= 1
-	return x
+
+	x := q.items[q.head]
+	q.items[q.head] = zero
+	q.head = (q.head + 1) % len(q.items)
+	q.size--
+	return x, true
+}
+
+func (q *Queue[T]) grow() {
+	n := 2 * len(q.items)
+	if n == 0 {
+		n = 1
+	}
+
+	items := make([]T, n)
+	for i := 0; i < q.size; i++ {
+		items[i] = q.items[(q.head+i)%len(q.items)]
+	}
+	q.items, q.head = items, 0
 }
