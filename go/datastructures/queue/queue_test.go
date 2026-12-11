@@ -3,36 +3,66 @@ package queue
 import (
 	"testing"
 
-	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
-func TestQueue(t *testing.T) {
+func TestQueueFIFO(t *testing.T) {
+	t.Parallel()
 
-	q := NewQueue(3)
-
-	if q.maxN != 3 {
-		t.Errorf("max size is not set")
-	}
-
-	if !q.IsEmpty() {
-		t.Errorf("queue expected to be empty")
-	}
+	q := New[int](3)
+	require.True(t, q.IsEmpty())
 
 	q.Push(1)
 	q.Push(2)
-	assert.Equal(t, q.Push(3), nil, "unexpected error")
-	assert.Error(t, q.Push(4), "expected error")
-	assert.Equal(t, q.Pop(), 1)
-	assert.Equal(t, q.Pop(), 2)
+	q.Push(3)
+	require.Equal(t, 3, q.Len())
 
+	for _, want := range []int{1, 2, 3} {
+		got, ok := q.Pop()
+		require.True(t, ok)
+		require.Equal(t, want, got)
+	}
+	require.True(t, q.IsEmpty())
+}
+
+func TestQueuePopEmpty(t *testing.T) {
+	t.Parallel()
+
+	q := New[string](0)
+
+	got, ok := q.Pop()
+	require.False(t, ok)
+	require.Empty(t, got)
+}
+
+func TestQueueGrowsAfterWrap(t *testing.T) {
+	t.Parallel()
+
+	q := New[int](2)
+	q.Push(1)
+	q.Push(2)
+	_, _ = q.Pop()
+	q.Push(3)
 	q.Push(4)
 	q.Push(5)
-	assert.Equal(t, q.Pop(), 3)
-	assert.Equal(t, q.Pop(), 4)
-	assert.Equal(t, q.Pop(), 5)
 
-	if !q.IsEmpty() {
-		t.Errorf("queue expected to be empty")
+	var got []int
+	for !q.IsEmpty() {
+		x, _ := q.Pop()
+		got = append(got, x)
 	}
+	require.Equal(t, []int{2, 3, 4, 5}, got)
+}
 
+func TestQueueGrowsFromZeroCapacity(t *testing.T) {
+	t.Parallel()
+
+	q := New[[]int](0)
+	q.Push([]int{0, 0})
+	q.Push([]int{0, 1})
+
+	got, ok := q.Pop()
+	require.True(t, ok)
+	require.Equal(t, []int{0, 0}, got)
+	require.Equal(t, 1, q.Len())
 }
