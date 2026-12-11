@@ -1,0 +1,15 @@
+version: "2"
+
+linters:
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        paste-ready-solutions:
+          list-mode: lax
+          files:
+            - "**/problems/**/solution.go"
+          deny:
+            - pkg: "leetcode/"
+              desc: "solution.go must paste into LeetCode as is: copy the code or alias the type in types.go"
