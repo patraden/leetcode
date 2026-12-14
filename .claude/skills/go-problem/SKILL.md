@@ -69,7 +69,12 @@ func TestCanMakeSubsequence(t *testing.T) {
 		t    string
 		want bool
 	}{
-		{name: "example 1", s: "abc", t: "ac", want: true},
+		{
+			name: "example 1",
+			s:    "abc",
+			t:    "ac",
+			want: true,
+		},
 	}
 
 	for _, tt := range tests {
@@ -85,6 +90,7 @@ func TestCanMakeSubsequence(t *testing.T) {
 
 - Test name: `Test` plus the function name with its first letter in upper case.
 - One field per parameter, same name and Go type as the signature. A parameter named `name` or `want` gets the field `inName` or `inWant`.
+- Write every row as a multi-line block with one field per line, also for short rows.
 - On `skip`, leave the table with zero rows.
 - Write each example value as a Go literal of the parameter's type: `[[1,2],[3]]` → `[][]int{{1, 2}, {3}}`, `[["a"]]` in a `[][]byte` → `[][]byte{{'a'}}`.
 
